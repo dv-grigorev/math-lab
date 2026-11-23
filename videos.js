@@ -3,6 +3,7 @@
 // condition — условие в записи LaTeX ($…$), answer — ответ в той же записи.
 // lab — связанный тренажёр: id записи из catalog.js; необязательно task (id задачи внутри него)
 // и query (адрес этой задачи в тренажёре, например t=circle-line&tab=practice&task=b.cl-1).
+// note — необязательная подпись под плеером.
 // video — файл ролика (пока лежит в репозитории; позже здесь будет ссылка VK Видео).
 window.VIDEOS = [
   {
@@ -21,7 +22,8 @@ window.VIDEOS = [
     id: "video-002",
     section: "videos",
     video: "videos/video-002.mp4",
-    title: "Задание 13: косинусы сокращаются, отбор на окружности",
+    note: "В ролике сказано «задача 14». По нумерации ЕГЭ это задание 13 (так принято на этой платформе).",
+    title: "Косинусы сокращаются, отбор на окружности",
     taskNo: 13,
     topics: ["trigonometry"],
     condition:
@@ -34,7 +36,7 @@ window.VIDEOS = [
     id: "video-003",
     section: "videos",
     video: "videos/video-003.mp4",
-    title: "Задание 13: логарифм — равносильным переходом, отбор на окружности",
+    title: "Логарифм — равносильным переходом, отбор на окружности",
     taskNo: 13,
     topics: ["exp-log", "trigonometry"],
     condition:
@@ -47,7 +49,7 @@ window.VIDEOS = [
     id: "video-005",
     section: "videos",
     video: "videos/video-005.mp4",
-    title: "Задание 13: метод вспомогательного угла — треугольник 24, 7, 25",
+    title: "Метод вспомогательного угла — треугольник 24, 7, 25",
     taskNo: 13,
     topics: ["trigonometry"],
     condition:

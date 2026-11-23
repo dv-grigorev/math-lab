@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Видеоразбор — Математическая лаборатория</title>
 <link rel="stylesheet" href="shared/style.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+<link rel="stylesheet" href="shared/katex/katex.min.css">
 </head>
 <body>
 <header class="lab-header">
@@ -60,13 +60,22 @@
     det.className = "answer";
     const sum = document.createElement("summary");
     sum.textContent = "Показать ответ";
+    det.addEventListener("toggle", () => { sum.textContent = det.open ? "Скрыть ответ" : "Показать ответ"; });
     det.append(sum, lines(v.answer));
     card("Ответ", det);
 
     const video = document.createElement("video");
     video.controls = true; video.preload = "metadata";
     video.src = v.video;
-    card("Видеоразбор", video);
+    video.playsInline = true;
+    video.addEventListener("loadedmetadata", () => video.classList.toggle("portrait", video.videoHeight > video.videoWidth));
+    const videoCard = card("Видеоразбор", video);
+    if (v.note) {
+      const n = document.createElement("p");
+      n.className = "src-note";
+      n.textContent = v.note;
+      videoCard.appendChild(n);
+    }
 
     const lab = v.lab && window.CATALOG.find(l => l.id === v.lab.id);
     if (lab) {
@@ -82,13 +91,12 @@
     }
   }
 </script>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+<script src="shared/katex/katex.min.js"></script>
+<script src="shared/katex/auto-render.min.js"></script>
 <script>
-  // Если интернета нет, KaTeX не загрузится: формулы останутся записью LaTeX, страница работает
-  if (window.renderMathInElement) {
-    renderMathInElement(document.body, { delimiters: [{ left: "$", right: "$", display: false }], throwOnError: false });
-  }
+  // KaTeX лежит в проекте (shared/katex), интернет не нужен. throwOnError: false — опечатка в формуле
+  // не ломает страницу, а подсвечивается красным (тест это ловит).
+  renderMathInElement(document.body, { delimiters: [{ left: "$", right: "$", display: false }], throwOnError: false });
 </script>
 </body>
 </html>

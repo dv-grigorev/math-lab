@@ -13,7 +13,7 @@
 </header>
 <main class="catalog">
   <div class="catalog-tools">
-    <input id="q" type="search" placeholder="Поиск: парабола, задание 13…" aria-label="Поиск">
+    <input id="q" type="search" autocomplete="off" placeholder="Поиск: парабола, задание 13…" aria-label="Поиск">
   </div>
   <div id="topics" class="chips" role="group" aria-label="Фильтр по теме"></div>
   <div id="list"></div>
@@ -63,7 +63,10 @@
       const b = document.createElement("button");
       b.type = "button"; b.className = "chip"; b.textContent = t.title; b.dataset.topic = t.id;
       b.setAttribute("aria-pressed", String(t.id === topic));
-      b.addEventListener("click", () => { topic = topic === t.id ? "" : t.id; update(); });
+      b.addEventListener("click", () => {
+        topic = topic === t.id ? "" : t.id; update();
+        topicsBox.querySelector(`[data-topic="${t.id}"]`).focus();   // после перерисовки фокус не теряется
+      });
       topicsBox.appendChild(b);
     }
   }
@@ -88,6 +91,8 @@
   function update() { renderTopics(); renderList(); }
   q.addEventListener("input", renderList);
   update();
+  // «Назад» из карточки: страница может вернуться из памяти браузера — список подгоняем под поле поиска
+  window.addEventListener("pageshow", renderList);
 </script>
 </body>
 </html>

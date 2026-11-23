@@ -71,9 +71,9 @@ window.Lab = (function () {
   const frac = (top, bottom) => `<span class="frac"><span>${top}</span><span>${bottom}</span></span>`;
 
   // Ссылки на видеоразборы этого тренажёра под заголовком (нужен <script src="../../videos.js">
-  // перед ui.js; без него ничего не делает). Тренажёр определяется по адресу labs/<slug>/.
+  // перед ui.js; без него ничего не делает). Тренажёр определяется по последнему в адресе labs/<slug>/.
   function videoLinks() {
-    const m = location.pathname.match(/\/labs\/([^/]+)\//);
+    const m = location.pathname.match(/^.*\/labs\/([^/]+)\//);
     const header = document.querySelector(".lab-header");
     if (!m || !header || !window.VIDEOS) return;
     const videos = window.VIDEOS.filter(v => v.lab && v.lab.id === "lab-" + m[1]);
@@ -85,7 +85,7 @@ window.Lab = (function () {
       if (i) p.append(" · ");
       const a = document.createElement("a");
       a.href = "../../video.html?id=" + v.id;
-      a.textContent = (v.taskNo ? "задание " + v.taskNo + ": " : "") + v.title;
+      a.textContent = (v.taskNo ? "Задание " + v.taskNo + " — " : "") + v.title;
       p.appendChild(a);
     });
     header.appendChild(p);

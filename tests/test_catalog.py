@@ -6,6 +6,7 @@
 import re
 from collections import Counter
 from pathlib import Path
+from urllib.parse import parse_qs
 
 import pytest
 
@@ -85,16 +86,24 @@ def test_lab_id_matches_slug(data):
 
 
 def lab_task_ids(slug):
+    """id задач в файлах тренажёра. Строки-комментарии (// …) не считаются: id в примере — не задача."""
     ids = set()
     for p in (ROOT / "labs" / slug).rglob("*.js"):
-        ids |= set(re.findall(r'"?\bid"?:\s*"([^"]+)"', p.read_text(encoding="utf-8")))
+        code = "\n".join(l for l in p.read_text(encoding="utf-8").splitlines() if not l.lstrip().startswith("//"))
+        ids |= set(re.findall(r'"?\bid"?:\s*"([^"]+)"', code))
     return ids
 
 
 def test_video_fields(data):
     for v in data["videos"]:
         assert v.get("title") and v.get("condition") and v.get("answer"), f"{v['id']}: нет названия, условия или ответа"
-        assert (ROOT / v.get("video", "")).is_file(), f"{v['id']}: нет файла ролика {v.get('video')!r}"
+        path = ROOT / v.get("video", "")
+        assert path.is_file(), f"{v['id']}: нет файла ролика {v.get('video')!r}"
+        head = path.read_bytes()[:12]
+        assert path.stat().st_size > 100_000 and head[4:8] == b"ftyp", f"{v['id']}: {path.name} не похож на настоящее видео (mp4)"
+        for field in ("condition", "answer"):
+            n = v[field].count("$")
+            assert n >= 2 and n % 2 == 0, f"{v['id']}: в поле {field} формулы $…$ не закрыты (знаков $: {n})"
         n = v.get("taskNo")
         assert n is None or (isinstance(n, int) and 1 <= n <= 19), f"{v['id']}: taskNo должен быть 1–19 или null, а не {n!r}"
 
@@ -109,4 +118,5 @@ def test_video_links_to_labs_not_broken(data):
         if link.get("task"):
             known = lab_task_ids(labs[link["id"]]["slug"])
             assert link["task"] in known, f"{v['id']}: в тренажёре {link['id']} нет задачи «{link['task']}»"
-            assert f"task=b.{link['task']}" in link.get("query", ""), f"{v['id']}: query не ведёт на задачу «{link['task']}»"
+            task = parse_qs(link.get("query", "")).get("task")
+            assert task == [f"b.{link['task']}"], f"{v['id']}: query ведёт на задачу {task}, а нужна «b.{link['task']}»"

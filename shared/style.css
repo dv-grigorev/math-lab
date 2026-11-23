@@ -188,7 +188,9 @@ button, input, select { font: inherit; color: inherit; }
 
 /* Страница видеоразбора и ссылки на ролики из тренажёров */
 .video-page { max-width: 860px; margin: 0 auto; padding: 8px 16px 40px; display: grid; gap: 14px; }
-.video-page video { width: 100%; max-height: 80vh; border-radius: 10px; background: #000; }   /* вертикальный ролик не вылезает за экран */
+.video-page video { display: block; margin: 0 auto; width: 100%; max-width: 720px; border-radius: 10px; background: #000; }
+/* вертикальный ролик (Shorts): узкий, по центру, не выше 70% экрана — класс ставит video.html по размеру кадра */
+.video-page video.portrait { width: auto; max-width: 100%; max-height: 70vh; }
 .video-page > * { min-width: 0; }
 .video-page .math-line { margin: 4px 0; font-size: 17px; overflow-x: auto; }   /* длинная формула прокручивается внутри строки */
 .video-page .answer summary { cursor: pointer; color: var(--accent); font-weight: 600; }
