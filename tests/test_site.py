@@ -63,7 +63,7 @@ def test_every_lab_is_in_catalog():
 @pytest.mark.parametrize("width", WIDTHS)
 def test_catalog_page(browser, base_url, width):
     page, errors = open_page(browser, f"{base_url}/index.html", width)
-    cards = page.locator("a.lab-card")
+    cards = page.locator('a.lab-card[href^="labs/"]')   # карточки роликов проверяют test_home и test_videos
     assert cards.count() == len(SLUGS), "На главной не все тренажёры из catalog.js"
     assert_no_horizontal_scroll(page)
     for i in range(cards.count()):

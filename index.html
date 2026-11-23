@@ -38,17 +38,16 @@
 
   function makeCard(m) {
     const isVideo = m.section === "videos";
-    // Страницы роликов появятся позже: пока карточка видна, но не ссылка
-    const a = document.createElement(isVideo ? "div" : "a");
-    a.className = "lab-card" + (isVideo ? " soon" : "");
+    const a = document.createElement("a");
+    a.className = "lab-card";
     a.dataset.id = m.id;
-    if (!isVideo) a.href = "labs/" + m.slug + "/index.html";
+    a.href = isVideo ? "video.html?id=" + m.id : "labs/" + m.slug + "/index.html";
     a.innerHTML = '<span class="tag"></span><span class="tag"></span><h3></h3><p></p>';
     const tags = a.querySelectorAll(".tag");
     tags[0].textContent = topicTitle(m.topics[0]);
     if (isVideo) {
       tags[1].textContent = m.taskNo ? "Задание " + m.taskNo : "Видео";
-      a.querySelector("p").textContent = "Страница разбора скоро появится";
+      a.querySelector("p").textContent = "Условие, ответ под кнопкой и видео";
     } else {
       tags[1].textContent = m.grade + " класс";
       a.querySelector("p").textContent = m.description;

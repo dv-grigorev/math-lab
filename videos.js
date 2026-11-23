@@ -1,23 +1,26 @@
 // Каталог видеоразборов. Новый ролик = новая запись в массиве.
 // id — постоянный номер (не менять). taskNo — номер задания ЕГЭ (профиль); null — пока не известен.
 // condition — условие в записи LaTeX ($…$), answer — ответ в той же записи.
-// lab — связанный тренажёр: id записи из catalog.js и (необязательно) id задачи внутри него.
-// Файл самого видео добавляется на этапе 3.
+// lab — связанный тренажёр: id записи из catalog.js; необязательно task (id задачи внутри него)
+// и query (адрес этой задачи в тренажёре, например t=circle-line&tab=practice&task=b.cl-1).
+// video — файл ролика (пока лежит в репозитории; позже здесь будет ссылка VK Видео).
 window.VIDEOS = [
   {
     id: "video-001",
     section: "videos",
+    video: "videos/video-001.mp4",
     title: "Параметр: одна полуокружность и прямая через точку (8; 4)",
     taskNo: 18,
     topics: ["parameters"],
     condition:
       "Найдите все значения параметра $a$, при каждом из которых уравнение $\\sqrt{7 + 6x - x^2} + 8a = ax + 4$ имеет единственный корень.",
     answer: "$a \\in \\{0\\} \\cup \\left(\\tfrac{4}{9};\\ 4\\right]$",
-    lab: { id: "lab-parameters", task: "cl-1" },
+    lab: { id: "lab-parameters", task: "cl-1", query: "t=circle-line&tab=practice&task=b.cl-1" },
   },
   {
     id: "video-002",
     section: "videos",
+    video: "videos/video-002.mp4",
     title: "Задание 13: косинусы сокращаются, отбор на окружности",
     taskNo: 13,
     topics: ["trigonometry"],
@@ -30,6 +33,7 @@ window.VIDEOS = [
   {
     id: "video-003",
     section: "videos",
+    video: "videos/video-003.mp4",
     title: "Задание 13: логарифм — равносильным переходом, отбор на окружности",
     taskNo: 13,
     topics: ["exp-log", "trigonometry"],
@@ -42,6 +46,7 @@ window.VIDEOS = [
   {
     id: "video-005",
     section: "videos",
+    video: "videos/video-005.mp4",
     title: "Задание 13: метод вспомогательного угла — треугольник 24, 7, 25",
     taskNo: 13,
     topics: ["trigonometry"],

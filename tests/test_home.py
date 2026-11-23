@@ -16,9 +16,9 @@ def test_home_sections_search_filter(browser, base_url, width):
     # два раздела, в каждом столько карточек, сколько в каталоге
     assert page.locator("h2.section-title").all_inner_texts() == ["Тренажёры", "Видеоразборы"]
     assert len(ids(page)) == counts["labs"] + counts["videos"]
-    # у тренажёров — ссылки, у роликов пока нет (страниц ещё нет)
-    assert page.locator("a.lab-card").count() == counts["labs"]
-    assert page.locator("div.lab-card.soon").count() == counts["videos"]
+    # все карточки — ссылки; ролики ведут на video.html?id=…
+    assert page.locator("a.lab-card").count() == counts["labs"] + counts["videos"]
+    assert page.locator('a.lab-card[data-id="video-002"]').get_attribute("href") == "video.html?id=video-002"
 
     # поиск по номеру задания находит ролики 002, 003, 005
     page.fill("#q", "задание 13")

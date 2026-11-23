@@ -94,6 +94,7 @@ def lab_task_ids(slug):
 def test_video_fields(data):
     for v in data["videos"]:
         assert v.get("title") and v.get("condition") and v.get("answer"), f"{v['id']}: нет названия, условия или ответа"
+        assert (ROOT / v.get("video", "")).is_file(), f"{v['id']}: нет файла ролика {v.get('video')!r}"
         n = v.get("taskNo")
         assert n is None or (isinstance(n, int) and 1 <= n <= 19), f"{v['id']}: taskNo должен быть 1–19 или null, а не {n!r}"
 
@@ -108,3 +109,4 @@ def test_video_links_to_labs_not_broken(data):
         if link.get("task"):
             known = lab_task_ids(labs[link["id"]]["slug"])
             assert link["task"] in known, f"{v['id']}: в тренажёре {link['id']} нет задачи «{link['task']}»"
+            assert f"task=b.{link['task']}" in link.get("query", ""), f"{v['id']}: query не ведёт на задачу «{link['task']}»"
