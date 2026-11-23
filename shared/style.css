@@ -181,3 +181,9 @@ button, input, select { font: inherit; color: inherit; }
 .tabs .chip { font-weight: 600; }
 .hidden-stage { text-align: center; color: var(--muted); padding: 40px 16px; }
 .src-note { font-size: 13px; color: var(--muted); }
+
+/* Главная: разделы, фильтр по теме, ролик без страницы */
+#topics { margin-bottom: 8px; }
+.section-title { font-size: 22px; margin: 28px 0 12px; }
+.lab-card.soon { opacity: .7; cursor: default; }
+.lab-card.soon:hover { border-color: var(--line); transform: none; }

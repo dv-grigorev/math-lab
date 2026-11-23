@@ -9,39 +9,86 @@
 <body>
 <header class="lab-header">
   <h1>Математическая лаборатория</h1>
-  <p>Тренажёры, где можно двигать параметры и видеть, что происходит.</p>
+  <p>Тренажёры, где можно двигать параметры, и видеоразборы задач ЕГЭ.</p>
 </header>
 <main class="catalog">
   <div class="catalog-tools">
-    <input id="q" type="search" placeholder="Поиск: парабола, логарифм, сдвиг…" aria-label="Поиск">
+    <input id="q" type="search" placeholder="Поиск: парабола, задание 13…" aria-label="Поиск">
   </div>
-  <div id="list" class="grid-cards"></div>
+  <div id="topics" class="chips" role="group" aria-label="Фильтр по теме"></div>
+  <div id="list"></div>
 </main>
 <script src="topics.js"></script>
+<script src="sections.js"></script>
 <script src="catalog.js"></script>
+<script src="videos.js"></script>
 <script>
   const list = document.getElementById("list");
   const q = document.getElementById("q");
+  const topicsBox = document.getElementById("topics");
   const topicTitle = id => ((window.TOPICS || []).find(t => t.id === id) || {}).title || "";
-  function render() {
-    const term = q.value.trim().toLowerCase();
-    const items = (window.CATALOG || []).filter(it =>
-      !term || [it.title, it.description, ...it.topics.map(topicTitle), ...(it.tags || [])].join(" ").toLowerCase().includes(term));
-    list.innerHTML = items.length ? "" : '<p class="empty">Ничего не найдено.</p>';
-    for (const it of items) {
-      const a = document.createElement("a");
-      a.className = "lab-card";
-      a.href = "labs/" + it.slug + "/index.html";
-      a.innerHTML = `<span class="tag"></span><span class="tag"></span><h3></h3><p></p>`;
-      const tags = a.querySelectorAll(".tag");
-      tags[0].textContent = topicTitle(it.topics[0]); tags[1].textContent = it.grade + " класс";
-      a.querySelector("h3").textContent = it.title;
-      a.querySelector("p").textContent = it.description;
-      list.appendChild(a);
+  const materials = [...window.CATALOG, ...window.VIDEOS];
+  let topic = "";
+
+  // Всё, по чему ищем: название, темы, номер задания (для роликов), описание и теги (для тренажёров)
+  function searchText(m) {
+    const no = m.taskNo ? `задание ${m.taskNo} №${m.taskNo}` : "";
+    return [m.title, m.description, no, ...m.topics.map(topicTitle), ...(m.tags || [])].join(" ").toLowerCase();
+  }
+
+  function makeCard(m) {
+    const isVideo = m.section === "videos";
+    // Страницы роликов появятся позже: пока карточка видна, но не ссылка
+    const a = document.createElement(isVideo ? "div" : "a");
+    a.className = "lab-card" + (isVideo ? " soon" : "");
+    a.dataset.id = m.id;
+    if (!isVideo) a.href = "labs/" + m.slug + "/index.html";
+    a.innerHTML = '<span class="tag"></span><span class="tag"></span><h3></h3><p></p>';
+    const tags = a.querySelectorAll(".tag");
+    tags[0].textContent = topicTitle(m.topics[0]);
+    if (isVideo) {
+      tags[1].textContent = m.taskNo ? "Задание " + m.taskNo : "Видео";
+      a.querySelector("p").textContent = "Страница разбора скоро появится";
+    } else {
+      tags[1].textContent = m.grade + " класс";
+      a.querySelector("p").textContent = m.description;
+    }
+    a.querySelector("h3").textContent = m.title;
+    return a;
+  }
+
+  function renderTopics() {
+    topicsBox.innerHTML = "";
+    const used = new Set(materials.flatMap(m => m.topics));
+    for (const t of window.TOPICS.filter(t => used.has(t.id))) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = t.title; b.dataset.topic = t.id;
+      b.setAttribute("aria-pressed", String(t.id === topic));
+      b.addEventListener("click", () => { topic = topic === t.id ? "" : t.id; update(); });
+      topicsBox.appendChild(b);
     }
   }
-  q.addEventListener("input", render);
-  render();
+
+  function renderList() {
+    const term = q.value.trim().toLowerCase();
+    const found = materials.filter(m => (!topic || m.topics.includes(topic)) && (!term || searchText(m).includes(term)));
+    list.innerHTML = found.length ? "" : '<p class="empty">Ничего не найдено.</p>';
+    for (const sec of window.SECTIONS) {
+      const items = found.filter(m => m.section === sec.id);
+      if (!items.length) continue;
+      const h = document.createElement("h2");
+      h.className = "section-title"; h.textContent = sec.title;
+      const grid = document.createElement("div");
+      grid.className = "grid-cards";
+      for (const m of items) grid.appendChild(makeCard(m));
+      list.append(h, grid);
+    }
+  }
+
+  // Один update(): меняет состояние страницы целиком
+  function update() { renderTopics(); renderList(); }
+  q.addEventListener("input", renderList);
+  update();
 </script>
 </body>
 </html>
