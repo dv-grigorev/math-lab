@@ -211,3 +211,9 @@ button, input, select { font: inherit; color: inherit; }
   background: var(--panel); color: var(--ink); max-width: 100%;
 }
 .catalog [hidden] { display: none !important; }   /* атрибут hidden сильнее display у наших блоков */
+.card-cond { margin-top: 6px; }
+.lab-card { min-width: 0; }
+.card-cond p { margin: 4px 0; font-size: 16px; line-height: 1.5; overflow-x: auto; }   /* формула шире карточки — прокручивается внутри */
+/* Формула (вместе со знаком после неё) — цельный кусок: не переносится на новую строку */
+.mf { white-space: nowrap; }
+.katex-html { display: inline-block; white-space: nowrap; }

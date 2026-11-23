@@ -70,3 +70,61 @@ def test_unknown_section_and_bad_filter(browser, base_url):
     assert len(section_ids(page)) == page.evaluate("VIDEOS.length")
     assert not errors and not errors2
     page.close()
+
+
+def test_video_cards_show_condition_not_title(browser, base_url):
+    """На карточках роликов — условие задания с нарисованными формулами, а не название."""
+    page, errors = open_page(browser, f"{base_url}/section.html?id=videos", 375)
+    videos = page.evaluate("VIDEOS")
+    for v in videos:
+        card = page.locator(f'a.lab-card[data-id="{v["id"]}"]')
+        assert card.locator("h3").count() == 0, "На карточке ролика не должно быть названия-заголовка"
+        assert card.locator(".katex").count() > 0, f"{v['id']}: формулы условия не нарисованы"
+        assert card.locator(".katex-error").count() == 0
+        assert "$" not in card.inner_text()
+        assert card.locator(".card-cond p").count() == len(v["condition"].split("\n"))
+        assert card.get_attribute("title") == v["title"]
+    assert_no_horizontal_scroll(page)
+    assert not errors, "\n".join(errors)
+    page.close()
+    # то же в результатах поиска на главной
+    page, errors = open_page(browser, f"{base_url}/index.html", 375)
+    page.fill("#q", "задание 18")
+    assert page.locator('#results a.lab-card[data-id="video-001"] .katex').count() > 0
+    assert page.locator("#results").inner_text().count("$") == 0
+    assert not errors, "\n".join(errors)
+    page.close()
+
+
+@pytest.mark.parametrize("width", WIDTHS)
+def test_long_formula_stays_inside_card(browser, base_url, width):
+    page, _ = open_page(browser, f"{base_url}/section.html?id=videos", width)
+    out = page.evaluate("""() => [...document.querySelectorAll('a.lab-card')].filter(c => {
+        const r = c.getBoundingClientRect();
+        return [...c.querySelectorAll('.katex')].some(k => k.getBoundingClientRect().right > r.right + 1 && !['auto', 'scroll'].includes(getComputedStyle(k.closest('p')).overflowX));
+    }).map(c => c.dataset.id)""")
+    assert out == [], f"Формула вылезает за карточку и не прокручивается: {out}"
+    page.close()
+
+
+@pytest.mark.parametrize("width", WIDTHS)
+@pytest.mark.parametrize("url", ["section.html?id=videos", "video.html?id=video-003", "video.html?id=video-005"])
+def test_formulas_are_never_split_across_lines(browser, base_url, url, width):
+    """Каждая формула — на одной строке: все её части («базы» KaTeX) лежат на одной высоте."""
+    page, _ = open_page(browser, f"{base_url}/{url}", width)
+    if url.startswith("video.html"):
+        page.locator("details.answer summary").click()
+    split = page.evaluate("""() => [...document.querySelectorAll('.katex-html')].filter(h => {
+        const tops = [...h.querySelectorAll(':scope > .base')].map(b => Math.round(b.getBoundingClientRect().top));
+        return tops.length && Math.max(...tops) - Math.min(...tops) > 2;
+    }).map(h => h.textContent.slice(0, 40))""")
+    assert split == [], f"Формула разорвана на несколько строк: {split}"
+    page.close()
+
+
+def test_punctuation_after_formula_sticks_to_it(browser, base_url):
+    """Точка после формулы идёт в одном куске с ней и не остаётся одна на новой строке."""
+    page, _ = open_page(browser, f"{base_url}/section.html?id=videos", 375)
+    ends = page.evaluate("""() => [...document.querySelectorAll('[data-id=video-002] .mf')].map(e => e.lastChild.nodeType === 3 ? e.lastChild.textContent : '')""")
+    assert "." in ends, f"Точка после формулы должна быть внутри куска .mf: {ends}"
+    page.close()

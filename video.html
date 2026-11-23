@@ -15,8 +15,10 @@
 </header>
 <main class="video-page" id="page"></main>
 <script src="topics.js"></script>
+<script src="shared/katex/katex.min.js"></script>
 <script src="catalog.js"></script>
 <script src="videos.js"></script>
+<script src="shared/catalog-ui.js"></script>
 <script>
   // Один шаблон для всех роликов: страница открывается как video.html?id=video-001
   const page = document.getElementById("page");
@@ -36,12 +38,7 @@
   }
   function lines(text) {
     const box = document.createElement("div");
-    for (const line of text.split("\n")) {
-      const p = document.createElement("p");
-      p.className = "math-line";
-      p.textContent = line;   // формулы $…$ превратит KaTeX
-      box.appendChild(p);
-    }
+    for (const line of text.split("\n")) box.appendChild(Catalog.mathLine(line));   // формулы $…$ рисует KaTeX
     return box;
   }
 
@@ -90,13 +87,6 @@
       card("Потренироваться", row);
     }
   }
-</script>
-<script src="shared/katex/katex.min.js"></script>
-<script src="shared/katex/auto-render.min.js"></script>
-<script>
-  // KaTeX лежит в проекте (shared/katex), интернет не нужен. throwOnError: false — опечатка в формуле
-  // не ломает страницу, а подсвечивается красным (тест это ловит).
-  renderMathInElement(document.body, { delimiters: [{ left: "$", right: "$", display: false }], throwOnError: false });
 </script>
 </body>
 </html>

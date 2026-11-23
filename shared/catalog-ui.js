@@ -17,17 +17,20 @@ window.Catalog = (function () {
     a.className = "lab-card";
     a.dataset.id = m.id;
     a.href = isVideo ? "video.html?id=" + m.id : "labs/" + m.slug + "/index.html";
-    a.innerHTML = '<span class="tag"></span><span class="tag"></span><h3></h3><p></p>';
-    const tags = a.querySelectorAll(".tag");
-    tags[0].textContent = topicTitle(m.topics[0]);
+    const tagsHtml = '<span class="tag"></span><span class="tag"></span>';
     if (isVideo) {
-      tags[1].textContent = m.taskNo ? "Задание " + m.taskNo : "Видео";
-      a.querySelector("p").textContent = "Условие, ответ под кнопкой и видео";
+      // На карточке ролика — само условие (формулы $…$ рисует mathLine); название — подсказка и для чтения с экрана
+      a.innerHTML = tagsHtml + '<div class="card-cond"></div>';
+      a.title = m.title;
+      for (const line of m.condition.split("\n")) a.querySelector(".card-cond").appendChild(mathLine(line));
     } else {
-      tags[1].textContent = m.grade + " класс";
+      a.innerHTML = tagsHtml + "<h3></h3><p></p>";
+      a.querySelector("h3").textContent = m.title;
       a.querySelector("p").textContent = m.description;
     }
-    a.querySelector("h3").textContent = m.title;
+    const tags = a.querySelectorAll(".tag");
+    tags[0].textContent = topicTitle(m.topics[0]);
+    tags[1].textContent = isVideo ? (m.taskNo ? "Задание " + m.taskNo : "Видео") : m.grade + " класс";
     return a;
   }
 
@@ -48,5 +51,27 @@ window.Catalog = (function () {
     },
   };
 
-  return { topicTitle, materials, searchText, card, FILTERS };
+  // Строка текста с формулами $…$ → абзац <p>. Каждая формула вместе со знаком после неё (точка, запятая…)
+  // — цельный кусок: на новую строку не переносится. Нужен KaTeX (shared/katex), подключённый на странице;
+  // опечатка в формуле не ломает страницу, а подсвечивается красным.
+  function mathLine(text) {
+    const p = document.createElement("p");
+    p.className = "math-line";
+    const re = /\$([^$]+)\$([.,;:!?)]*)/g;
+    let last = 0, m;
+    while ((m = re.exec(text))) {
+      p.append(text.slice(last, m.index));
+      const piece = document.createElement("span");
+      piece.className = "mf";
+      const f = document.createElement("span");
+      katex.render(m[1], f, { throwOnError: false });
+      piece.append(f, m[2]);
+      p.appendChild(piece);
+      last = re.lastIndex;
+    }
+    p.append(text.slice(last));
+    return p;
+  }
+
+  return { topicTitle, materials, searchText, card, mathLine, FILTERS };
 })();
