@@ -17,14 +17,16 @@
   </div>
   <div id="list" class="grid-cards"></div>
 </main>
+<script src="topics.js"></script>
 <script src="catalog.js"></script>
 <script>
   const list = document.getElementById("list");
   const q = document.getElementById("q");
+  const topicTitle = id => ((window.TOPICS || []).find(t => t.id === id) || {}).title || "";
   function render() {
     const term = q.value.trim().toLowerCase();
     const items = (window.CATALOG || []).filter(it =>
-      !term || [it.title, it.description, it.topic, ...(it.tags || [])].join(" ").toLowerCase().includes(term));
+      !term || [it.title, it.description, ...it.topics.map(topicTitle), ...(it.tags || [])].join(" ").toLowerCase().includes(term));
     list.innerHTML = items.length ? "" : '<p class="empty">Ничего не найдено.</p>';
     for (const it of items) {
       const a = document.createElement("a");
@@ -32,7 +34,7 @@
       a.href = "labs/" + it.slug + "/index.html";
       a.innerHTML = `<span class="tag"></span><span class="tag"></span><h3></h3><p></p>`;
       const tags = a.querySelectorAll(".tag");
-      tags[0].textContent = it.topic; tags[1].textContent = it.grade + " класс";
+      tags[0].textContent = topicTitle(it.topics[0]); tags[1].textContent = it.grade + " класс";
       a.querySelector("h3").textContent = it.title;
       a.querySelector("p").textContent = it.description;
       list.appendChild(a);
