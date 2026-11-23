@@ -182,8 +182,7 @@ button, input, select { font: inherit; color: inherit; }
 .hidden-stage { text-align: center; color: var(--muted); padding: 40px 16px; }
 .src-note { font-size: 13px; color: var(--muted); }
 
-/* Главная: разделы и фильтр по теме */
-#topics { margin-bottom: 8px; }
+/* Главная: папки-разделы; страница папки: выпадающий фильтр */
 .section-title { font-size: 22px; margin: 28px 0 12px; }
 
 /* Страница видеоразбора и ссылки на ролики из тренажёров */
@@ -196,3 +195,19 @@ button, input, select { font: inherit; color: inherit; }
 .video-page .answer summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 .video-links { margin-top: 6px; font-size: 14px; }
 .video-links a { color: var(--accent); }
+.folders { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 8px; }
+.folder-card {
+  display: block; text-decoration: none; color: inherit; background: var(--panel);
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 24px;
+  transition: border-color .15s, transform .15s;
+}
+.folder-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.folder-card h2 { margin: 8px 0 6px; font-size: 24px; }
+.folder-card p { margin: 0; color: var(--muted); }
+.folder-icon { font-size: 36px; }
+.filter { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; }
+.filter select {
+  padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--panel); color: var(--ink); max-width: 100%;
+}
+.catalog [hidden] { display: none !important; }   /* атрибут hidden сильнее display у наших блоков */

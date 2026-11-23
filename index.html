@@ -15,66 +15,39 @@
   <div class="catalog-tools">
     <input id="q" type="search" autocomplete="off" placeholder="Поиск: парабола, задание 13…" aria-label="Поиск">
   </div>
-  <div id="topics" class="chips" role="group" aria-label="Фильтр по теме"></div>
-  <div id="list"></div>
+  <div id="folders" class="grid-cards folders"></div>
+  <div id="results"></div>
 </main>
 <script src="topics.js"></script>
 <script src="sections.js"></script>
 <script src="catalog.js"></script>
 <script src="videos.js"></script>
+<script src="shared/catalog-ui.js"></script>
 <script>
-  const list = document.getElementById("list");
+  // Главная: только «папки»-разделы из sections.js. Пока поле поиска пустое, видны они;
+  // когда начинают печатать — вместо папок общий список найденного.
   const q = document.getElementById("q");
-  const topicsBox = document.getElementById("topics");
-  const topicTitle = id => ((window.TOPICS || []).find(t => t.id === id) || {}).title || "";
-  const materials = [...window.CATALOG, ...window.VIDEOS];
-  let topic = "";
+  const folders = document.getElementById("folders");
+  const results = document.getElementById("results");
 
-  // Всё, по чему ищем: название, темы, номер задания (для роликов), описание и теги (для тренажёров)
-  function searchText(m) {
-    const no = m.taskNo ? `задание ${m.taskNo} №${m.taskNo}` : "";
-    return [m.title, m.description, no, ...m.topics.map(topicTitle), ...(m.tags || [])].join(" ").toLowerCase();
-  }
-
-  function makeCard(m) {
-    const isVideo = m.section === "videos";
+  for (const sec of window.SECTIONS) {
     const a = document.createElement("a");
-    a.className = "lab-card";
-    a.dataset.id = m.id;
-    a.href = isVideo ? "video.html?id=" + m.id : "labs/" + m.slug + "/index.html";
-    a.innerHTML = '<span class="tag"></span><span class="tag"></span><h3></h3><p></p>';
-    const tags = a.querySelectorAll(".tag");
-    tags[0].textContent = topicTitle(m.topics[0]);
-    if (isVideo) {
-      tags[1].textContent = m.taskNo ? "Задание " + m.taskNo : "Видео";
-      a.querySelector("p").textContent = "Условие, ответ под кнопкой и видео";
-    } else {
-      tags[1].textContent = m.grade + " класс";
-      a.querySelector("p").textContent = m.description;
-    }
-    a.querySelector("h3").textContent = m.title;
-    return a;
+    a.className = "folder-card";
+    a.href = "section.html?id=" + sec.id;
+    a.dataset.section = sec.id;
+    a.innerHTML = '<span class="folder-icon" aria-hidden="true">📁</span><h2></h2><p></p>';
+    a.querySelector("h2").textContent = sec.title;
+    a.querySelector("p").textContent = sec.description || "";
+    folders.appendChild(a);
   }
 
-  function renderTopics() {
-    topicsBox.innerHTML = "";
-    const used = new Set(materials.flatMap(m => m.topics));
-    for (const t of window.TOPICS.filter(t => used.has(t.id))) {
-      const b = document.createElement("button");
-      b.type = "button"; b.className = "chip"; b.textContent = t.title; b.dataset.topic = t.id;
-      b.setAttribute("aria-pressed", String(t.id === topic));
-      b.addEventListener("click", () => {
-        topic = topic === t.id ? "" : t.id; update();
-        topicsBox.querySelector(`[data-topic="${t.id}"]`).focus();   // после перерисовки фокус не теряется
-      });
-      topicsBox.appendChild(b);
-    }
-  }
-
-  function renderList() {
+  function render() {
     const term = q.value.trim().toLowerCase();
-    const found = materials.filter(m => (!topic || m.topics.includes(topic)) && (!term || searchText(m).includes(term)));
-    list.innerHTML = found.length ? "" : '<p class="empty">Ничего не найдено.</p>';
+    folders.hidden = !!term;
+    results.innerHTML = "";
+    if (!term) return;
+    const found = Catalog.materials().filter(m => Catalog.searchText(m).includes(term));
+    if (!found.length) { results.innerHTML = '<p class="empty">Ничего не найдено.</p>'; return; }
     for (const sec of window.SECTIONS) {
       const items = found.filter(m => m.section === sec.id);
       if (!items.length) continue;
@@ -82,17 +55,14 @@
       h.className = "section-title"; h.textContent = sec.title;
       const grid = document.createElement("div");
       grid.className = "grid-cards";
-      for (const m of items) grid.appendChild(makeCard(m));
-      list.append(h, grid);
+      for (const m of items) grid.appendChild(Catalog.card(m));
+      results.append(h, grid);
     }
   }
-
-  // Один update(): меняет состояние страницы целиком
-  function update() { renderTopics(); renderList(); }
-  q.addEventListener("input", renderList);
-  update();
+  q.addEventListener("input", render);
+  render();
   // «Назад» из карточки: страница может вернуться из памяти браузера — список подгоняем под поле поиска
-  window.addEventListener("pageshow", renderList);
+  window.addEventListener("pageshow", render);
 </script>
 </body>
 </html>

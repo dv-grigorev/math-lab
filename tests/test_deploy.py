@@ -19,7 +19,7 @@ def test_deploy_copies_everything_the_site_uses():
     copied = copied_names()
     needed = set()
     # страницы корня и подключённые к ним локальные файлы
-    for page in ["index.html", "video.html"]:
+    for page in ["index.html", "section.html", "video.html"]:
         needed.add(page)
         html = (ROOT / page).read_text(encoding="utf-8")
         for ref in re.findall(r'(?:src|href)="([^":#?]+)"', html):

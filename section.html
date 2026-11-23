@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Математическая лаборатория</title>
+<link rel="stylesheet" href="shared/style.css">
+</head>
+<body>
+<header class="lab-header">
+  <a class="back" href="index.html">← Все материалы</a>
+  <h1 id="title"></h1>
+</header>
+<main class="catalog">
+  <div class="catalog-tools" id="tools" hidden>
+    <label class="filter"><span id="flabel"></span><select id="f"></select></label>
+  </div>
+  <div id="list" class="grid-cards"></div>
+</main>
+<script src="topics.js"></script>
+<script src="sections.js"></script>
+<script src="catalog.js"></script>
+<script src="videos.js"></script>
+<script src="shared/catalog-ui.js"></script>
+<script>
+  // Страница папки: section.html?id=labs (или videos). Один шаблон для всех разделов из sections.js.
+  // Фильтр (выпадающий список) задаёт поле filter у раздела; выбор хранится в адресе: &f=…
+  const params = new URLSearchParams(location.search);
+  const sec = window.SECTIONS.find(s => s.id === params.get("id"));
+  const list = document.getElementById("list");
+  const select = document.getElementById("f");
+
+  if (!sec) {
+    document.getElementById("title").textContent = "Раздел не найден";
+    list.innerHTML = '<p class="empty">Такого раздела нет. <a href="index.html">Вернуться ко всем материалам</a></p>';
+  } else {
+    document.title = sec.title + " — Математическая лаборатория";
+    document.getElementById("title").textContent = sec.title;
+    const items = Catalog.materials().filter(m => m.section === sec.id);
+    const filter = Catalog.FILTERS[sec.filter];
+
+    if (filter) {
+      document.getElementById("tools").hidden = false;
+      document.getElementById("flabel").textContent = filter.label;
+      select.add(new Option(filter.all, ""));
+      for (const v of filter.values(items)) select.add(new Option(filter.text(v), v));
+      // значение из адреса, если такое есть в списке
+      select.value = params.get("f") || "";
+      if (select.value !== (params.get("f") || "")) select.value = "";
+    }
+
+    function render() {
+      const v = select.value;
+      list.innerHTML = "";
+      const shown = items.filter(m => !v || filter.match(m, v));
+      for (const m of shown) list.appendChild(Catalog.card(m));
+      if (!shown.length) list.innerHTML = '<p class="empty">Здесь пока ничего нет.</p>';
+    }
+    select.addEventListener("change", () => {
+      const p = new URLSearchParams(location.search);
+      if (select.value) p.set("f", select.value); else p.delete("f");
+      try { history.replaceState(null, "", "?" + p.toString()); } catch (e) {}
+      render();
+    });
+    render();
+  }
+</script>
+</body>
+</html>
