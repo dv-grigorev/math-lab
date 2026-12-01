@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Видеоразбор — Математическая лаборатория</title>
+<link rel="stylesheet" href="shared/style.css">
+<link rel="stylesheet" href="shared/katex/katex.min.css">
+</head>
+<body>
+<header class="lab-header">
+  <a class="back" href="section.html?id=videos">← Все видеоразборы</a>
+  <h1 id="title"></h1>
+  <p id="meta"></p>
+</header>
+<main class="video-page" id="page"></main>
+<script src="topics.js"></script>
+<script src="shared/katex/katex.min.js"></script>
+<script src="catalog.js"></script>
+<script src="videos.js"></script>
+<script src="shared/catalog-ui.js"></script>
+<script>
+  // Один шаблон для всех роликов: страница открывается как video.html?id=video-001
+  const page = document.getElementById("page");
+  const id = new URLSearchParams(location.search).get("id");
+  const v = window.VIDEOS.find(x => x.id === id);
+  const topicTitle = tid => ((window.TOPICS || []).find(t => t.id === tid) || {}).title || "";
+
+  // Блок страницы: карточка с заголовком; text — строки условия/ответа (строки разделены \n)
+  function card(title, node) {
+    const c = document.createElement("section");
+    c.className = "card";
+    const h = document.createElement("h2");
+    h.textContent = title;
+    c.append(h, node);
+    page.appendChild(c);
+    return c;
+  }
+  function lines(text) {
+    const box = document.createElement("div");
+    for (const line of text.split("\n")) box.appendChild(Catalog.mathLine(line));   // формулы $…$ рисует KaTeX
+    return box;
+  }
+
+  if (!v) {
+    document.getElementById("title").textContent = "Разбор не найден";
+    page.innerHTML = '<p class="empty">Такого видеоразбора нет. <a href="index.html">Вернуться ко всем материалам</a></p>';
+  } else {
+    document.title = v.title + " — Математическая лаборатория";
+    document.getElementById("title").textContent = v.title;
+    document.getElementById("meta").textContent =
+      [v.taskNo ? "Задание " + v.taskNo : "", ...v.topics.map(topicTitle)].filter(Boolean).join(" · ");
+
+    card("Условие", lines(v.condition));
+
+    const det = document.createElement("details");
+    det.className = "answer";
+    const sum = document.createElement("summary");
+    sum.textContent = "Показать ответ";
+    det.addEventListener("toggle", () => { sum.textContent = det.open ? "Скрыть ответ" : "Показать ответ"; });
+    det.append(sum, lines(v.answer));
+    card("Ответ", det);
+
+    const video = document.createElement("video");
+    video.controls = true; video.preload = "metadata";
+    video.src = v.video;
+    video.playsInline = true;
+    video.addEventListener("loadedmetadata", () => video.classList.toggle("portrait", video.videoHeight > video.videoWidth));
+    const videoCard = card("Видеоразбор", video);
+    if (v.note) {
+      const n = document.createElement("p");
+      n.className = "src-note";
+      n.textContent = v.note;
+      videoCard.appendChild(n);
+    }
+
+    const lab = v.lab && window.CATALOG.find(l => l.id === v.lab.id);
+    if (lab) {
+      const query = v.lab.query ? "?" + v.lab.query : "";
+      const a = document.createElement("a");
+      a.className = "btn primary";
+      a.href = "labs/" + lab.slug + "/index.html" + query;
+      a.textContent = "Потренироваться: " + lab.title;
+      const row = document.createElement("div");
+      row.className = "btn-row";
+      row.appendChild(a);
+      card("Потренироваться", row);
+    }
+  }
+</script>
+</body>
+</html>
