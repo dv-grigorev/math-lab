@@ -20,13 +20,11 @@ jobs:
   test:
     uses: ./.github/workflows/check.yml
 
-  deploy:
-    name: Публикация на GitHub Pages
-    needs: test
+  build:
+    name: Сборка сайта
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      artifact_name: github-pages-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v5
       # На сайт попадают только файлы сайта: без тестов, ТЗ и служебных файлов.
@@ -46,6 +44,18 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: _site
+
+  deploy:
+    name: Публикация на GitHub Pages
+    needs: [test, build]
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ needs.build.outputs.artifact_name }}
