@@ -12,7 +12,8 @@ on:
 jobs:
   test:
     name: Проверка тренажёров
-    runs-on: ubuntu-latest
+    # Playwright 1.55 из tests/requirements.txt поддерживает Ubuntu 24.04.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
