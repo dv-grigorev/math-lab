@@ -6,7 +6,7 @@
 import re
 from collections import Counter
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs
 
 import pytest
 
@@ -97,10 +97,12 @@ def lab_task_ids(slug):
 def test_video_fields(data):
     for v in data["videos"]:
         assert v.get("title") and v.get("condition") and v.get("answer"), f"{v['id']}: нет названия, условия или ответа"
-        url = urlparse(v.get("video", ""))
-        assert url.scheme == "https" and url.netloc == "github.com", f"{v['id']}: нужна HTTPS-ссылка на GitHub"
-        prefix = "/dv-grigorev/math-lab/releases/download/"
-        assert re.fullmatch(rf"{prefix}[^/]+/{v['id']}\.mp4", url.path), f"{v['id']}: нужна ссылка на MP4 своего разбора в GitHub Releases"
+        source = v.get("video")
+        assert source == f"videos/{v['id']}.mp4", f"{v['id']}: нужен свой MP4 в папке videos/"
+        path = ROOT / source
+        assert path.is_file(), f"{v['id']}: нет файла {source!r}"
+        with path.open("rb") as video:
+            assert video.read(8)[4:] == b"ftyp", f"{v['id']}: файл не похож на MP4"
         for field in ("condition", "answer"):
             n = v[field].count("$")
             assert n >= 2 and n % 2 == 0, f"{v['id']}: в поле {field} формулы $…$ не закрыты (знаков $: {n})"

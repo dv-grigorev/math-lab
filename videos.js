@@ -4,12 +4,12 @@
 // lab — связанный тренажёр: id записи из catalog.js; необязательно task (id задачи внутри него)
 // и query (адрес этой задачи в тренажёре, например t=circle-line&tab=practice&task=b.cl-1).
 // note — необязательная подпись под плеером.
-// video — прямая ссылка на MP4 из GitHub Releases.
+// video — путь к MP4, который публикуется вместе с сайтом.
 window.VIDEOS = [
   {
     id: "video-001",
     section: "videos",
-    video: "https://github.com/dv-grigorev/math-lab/releases/download/media-pilot-001/video-001.mp4",
+    video: "videos/video-001.mp4",
     title: "Параметр: одна полуокружность и прямая через точку (8; 4)",
     taskNo: 18,
     topics: ["parameters"],
@@ -21,7 +21,7 @@ window.VIDEOS = [
   {
     id: "video-002",
     section: "videos",
-    video: "https://github.com/dv-grigorev/math-lab/releases/download/media-pilot-001/video-002.mp4",
+    video: "videos/video-002.mp4",
     note: "В ролике сказано «задача 14». По нумерации ЕГЭ это задание 13 (так принято на этой платформе).",
     title: "Косинусы сокращаются, отбор на окружности",
     taskNo: 13,
@@ -35,7 +35,7 @@ window.VIDEOS = [
   {
     id: "video-003",
     section: "videos",
-    video: "https://github.com/dv-grigorev/math-lab/releases/download/media-pilot-001/video-003.mp4",
+    video: "videos/video-003.mp4",
     title: "Логарифм — равносильным переходом, отбор на окружности",
     taskNo: 13,
     topics: ["mixed-equations"],
@@ -48,7 +48,7 @@ window.VIDEOS = [
   {
     id: "video-005",
     section: "videos",
-    video: "https://github.com/dv-grigorev/math-lab/releases/download/media-pilot-001/video-005.mp4",
+    video: "videos/video-005.mp4",
     title: "Метод вспомогательного угла — треугольник 24, 7, 25",
     taskNo: 13,
     topics: ["trigonometry"],

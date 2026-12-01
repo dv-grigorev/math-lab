@@ -16,10 +16,10 @@ def test_deploy_copies_everything_the_site_uses():
         html = (ROOT / page).read_text(encoding="utf-8")
         for ref in re.findall(r'(?:src|href)="([^":#?]+)"', html):
             needed.add(ref.split("/")[0])
+    videos_js = (ROOT / "videos.js").read_text(encoding="utf-8")
+    needed.update(path.split("/")[0] for path in re.findall(r'video:\s*"([^"]+)"', videos_js))
     missing = sorted(needed - copied)
     assert not missing, f"deploy.yml не копирует на сайт: {missing}"
     # и то, что просим скопировать, существует
     absent = sorted(n for n in copied if not (ROOT / n).exists())
     assert not absent, f"deploy.yml копирует несуществующее: {absent}"
-
-    assert "videos" not in copied, "MP4 загружаются из GitHub Releases"

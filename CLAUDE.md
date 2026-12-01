@@ -35,7 +35,7 @@
 - `shared/catalog-ui.js` (`window.Catalog`) — общее для главной и папки: карточки, поиск, фильтры. Новый вид фильтра — запись в `Catalog.FILTERS`.
 - Каталог — обычные `.js` на `window`: `topics.js` (темы ЕГЭ, `TOPICS`), `sections.js` (разделы, `SECTIONS`), `catalog.js` (тренажёры, `CATALOG`),
   `videos.js` (видеоразборы, `VIDEOS`). У каждого материала постоянный `id` (`lab-<slug>`, `video-NNN`) — не менять; адрес `labs/<slug>/` тоже.
-  Новый ролик = MP4 в GitHub Releases и запись с прямой ссылкой в `videos.js`. Новая тема = запись в `topics.js`.
+  Новый ролик = MP4 в `videos/` и запись с локальным путём в `videos.js`. Новая тема = запись в `topics.js`.
 - `video.html?id=…` — страница видеоразбора по одному шаблону (условие, ответ под кнопкой, плеер, ссылка на тренажёр).
   Формулы в условиях — LaTeX `$…$`, их рисует KaTeX из `shared/katex/` (лежит в проекте, интернет не нужен).
 - `shared/style.css` — единый стиль (цвета, панели, ползунки). Новые
@@ -172,8 +172,8 @@
   (`.github/workflows/check.yml`) прогоняет `tests/`. После слияния
   workflow «Публикация» (`deploy.yml`) ещё раз проверяет и выкладывает сайт.
   Если проверка упала — на сайте остаётся прошлая версия.
-- На сайт копируются только `index.html`, `section.html`, `video.html`, `topics.js`, `sections.js`, `catalog.js`, `videos.js`, `shared/`, `labs/`
-  (без `*.md`). MP4 загружаются из GitHub Releases. Новый общий файл в корне — добавить его в `deploy.yml`.
+- На сайт копируются только `index.html`, `section.html`, `video.html`, `topics.js`, `sections.js`, `catalog.js`, `videos.js`, `shared/`, `labs/`, `videos/`
+  (без `*.md`). MP4 публикуются вместе с сайтом. Новый общий файл в корне — добавить его в `deploy.yml`.
 - При публикации к своим `.js`/`.css` в HTML дописывается `?v=<коммит>` —
   браузер ученика не смешает старые и новые файлы. Подключать файлы обычными
   относительными путями без `?v`, остальное сделает `deploy.yml`.
