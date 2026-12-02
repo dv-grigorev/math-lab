@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Производная на графиках — Математическая лаборатория</title>
+  <link rel="stylesheet" href="../../shared/style.css">
+  <link rel="stylesheet" href="../../shared/katex/katex.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="lab-header">
+    <a class="back" href="../../section.html?id=labs">← Все тренажёры</a>
+    <h1>Производная на графиках</h1>
+    <p>Касательная, знак производной, монотонность и экстремумы в заданиях ЕГЭ.</p>
+  </header>
+  <main class="dg">
+    <nav class="chips tabs" aria-label="Раздел тренажёра" id="tabs">
+      <button class="chip" type="button" data-tab="theory">Теория</button>
+      <button class="chip" type="button" data-tab="examples">Разборы</button>
+      <button class="chip" type="button" data-tab="practice">Практика</button>
+    </nav>
+    <div class="dg-controls">
+      <label for="topic">Тема</label>
+      <select id="topic"></select>
+      <div class="btn-row">
+        <button class="btn" type="button" id="reset">Сбросить</button>
+        <button class="btn" type="button" id="copy">Скопировать ссылку</button>
+      </div>
+    </div>
+    <div class="dg-layout" id="layout">
+      <section id="content" class="card dg-content" aria-labelledby="heading">
+        <div class="dg-prompt">
+          <h2 id="heading"></h2>
+          <div id="body"></div>
+          <div id="lesson-task" class="dg-lesson">
+            <h2>Задания</h2>
+            <p id="lesson-question"></p>
+            <button type="button" class="btn" id="lesson-practice">Практика по теме</button>
+          </div>
+        </div>
+        <div class="dg-work">
+          <div id="navigation" class="dg-navigation" hidden>
+            <button type="button" class="btn" id="previous">← Назад</button>
+            <span id="counter"></span>
+            <button type="button" class="btn" id="next">Дальше →</button>
+          </div>
+          <form id="answer-form" hidden>
+            <label for="answer">Ответ</label>
+            <div class="ans-row">
+              <input id="answer" type="text" inputmode="decimal" autocomplete="off" spellcheck="false">
+              <button type="submit" class="btn primary">Проверить</button>
+            </div>
+            <p id="status" class="status" role="status"></p>
+          </form>
+          <button type="button" class="btn" id="reveal" hidden></button>
+          <ol class="steps" id="steps" hidden></ol>
+        </div>
+      </section>
+      <section class="card dg-stage" id="stage" aria-label="Модель">
+        <div id="graph-label" class="formula"></div>
+        <svg id="plot" class="plot static" role="img"></svg>
+        <div id="paired-graph" hidden>
+          <div id="derivative-label" class="formula"></div>
+          <svg id="plot-derivative" class="plot static" role="img"></svg>
+        </div>
+        <p id="graph-note" class="dg-note" hidden></p>
+        <div id="theory-controls" hidden>
+          <div id="point-slider"></div>
+          <div class="toggles"><label><input id="predict" type="checkbox"> Скрыть результат для самопроверки</label></div>
+          <p id="reading" class="dg-reading" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="../../videos.js"></script>
+  <script src="../../shared/ui.js"></script>
+  <script src="math.js"></script>
+  <script src="bank.js"></script>
+  <script src="plot.js"></script>
+  <script src="../../shared/katex/katex.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
