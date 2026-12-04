@@ -16,6 +16,7 @@
 .dg-navigation button:disabled { opacity: .5; cursor: default; }
 #answer-form { margin: 14px 0 8px; }
 #answer-form input { width: min(100%, 170px); min-width: 100px; }
+#answer-sign { min-width: 44px; min-height: 44px; padding-inline: 8px; font-size: 19px; }
 .dg-stage { min-width: 0; }
 .dg-stage .plot { display: block; width: 100%; height: auto; aspect-ratio: 540 / 340; }
 .dg-stage .formula { margin-bottom: 10px; }
