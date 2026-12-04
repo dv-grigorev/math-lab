@@ -286,6 +286,13 @@
     step = (step + 1) % (entry.steps.length + 1);
     update();
   });
+  $("answer-sign").addEventListener("click", () => {
+    const input = $("answer");
+    const value = input.value.trimStart();
+    input.value = /^[-−–]/.test(value) ? value.slice(1) : "−" + value.replace(/^\+/, "");
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
+  });
   $("answer-form").addEventListener("submit", event => {
     event.preventDefault();
     const entry = entries.find(task => task.id === state.taskId);
