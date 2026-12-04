@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Производные: формулы и задачи — Математическая лаборатория</title>
+  <link rel="stylesheet" href="../../shared/style.css">
+  <link rel="stylesheet" href="../../shared/katex/katex.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="lab-header">
+    <a class="back" href="../../section.html?id=labs">← Все тренажёры</a>
+    <h1>Производные: формулы и задачи</h1>
+    <p>Правила дифференцирования, значения функций на отрезке и точки экстремума.</p>
+  </header>
+  <main class="derivative-trainer">
+    <nav class="chips tabs" aria-label="Раздел тренажёра" id="tabs">
+      <button class="chip" type="button" data-tab="theory">Теория</button>
+      <button class="chip" type="button" data-tab="examples">Разборы</button>
+      <button class="chip" type="button" data-tab="practice">Практика</button>
+    </nav>
+    <div class="trainer-toolbar">
+      <label class="trainer-select">Тема<select id="topic"></select></label>
+      <label class="trainer-select" id="skill-label" hidden><span id="filter-label">Подтема</span><select id="skill"></select></label>
+      <div class="btn-row">
+        <button class="btn" type="button" id="reset">Сбросить</button>
+        <button class="btn" type="button" id="copy">Скопировать ссылку</button>
+      </div>
+    </div>
+    <section class="card trainer-card" id="lesson" aria-labelledby="lesson-title">
+      <h2 id="lesson-title"></h2>
+      <div id="lesson-body"></div>
+      <h2 class="trainer-subheading">Задания</h2>
+      <div class="btn-row">
+        <button class="btn" type="button" id="lesson-example">К разбору</button>
+        <button class="btn primary" type="button" id="lesson-practice">Практика по теме</button>
+      </div>
+    </section>
+    <section class="card trainer-card" id="task" aria-labelledby="task-title" hidden>
+      <div class="trainer-navigation">
+        <button class="btn" type="button" id="previous">← Назад</button>
+        <span id="counter" aria-live="polite"></span>
+        <button class="btn" type="button" id="next">Дальше →</button>
+      </div>
+      <h2 id="task-title" tabindex="-1"></h2>
+      <p class="question" id="question"></p>
+      <p class="trainer-function" id="expression"></p>
+      <div id="practice" hidden>
+        <div id="choices" class="opts" role="group" aria-label="Варианты ответа"></div>
+        <form id="answer-form" novalidate hidden>
+          <label for="answer">Ответ</label>
+          <div class="ans-row">
+            <input id="answer" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"
+              aria-describedby="answer-format">
+            <button type="button" class="btn" id="answer-sign" aria-label="Сменить знак ответа">−</button>
+            <button type="submit" class="btn primary">Проверить</button>
+          </div>
+          <p class="hint" id="answer-format">Целое число или десятичная дробь с запятой или точкой.</p>
+        </form>
+        <p id="status" class="status" role="status"></p>
+      </div>
+      <div class="btn-row trainer-solution-controls">
+        <button type="button" class="btn" id="reveal" aria-controls="steps" aria-expanded="false">Показать решение</button>
+        <button type="button" class="btn" id="next-step" hidden>Следующий шаг</button>
+        <button type="button" class="btn primary" id="try-similar" hidden>Похожее задание</button>
+      </div>
+      <ol class="steps" id="steps" hidden></ol>
+    </section>
+  </main>
+  <script src="../../videos.js"></script>
+  <script src="../../shared/ui.js"></script>
+  <script src="../../shared/katex/katex.min.js"></script>
+  <script src="../../shared/katex/auto-render.min.js"></script>
+  <script src="theory.js"></script>
+  <script src="formulas.js"></script>
+  <script src="algebra.js"></script>
+  <script src="supplement.js"></script>
+  <script src="applications.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
