@@ -1,0 +1,48 @@
+.triangle-trainer { max-width: 1220px; margin: 0 auto; padding: 0 12px 30px; }
+.triangle-layout { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr); gap: 16px; align-items: start; }
+.triangle-layout > * { min-width: 0; }
+.scene { position: sticky; top: 12px; }
+.scene svg { width: 100%; height: auto; display: block; }
+.toolbar { margin: 10px 0 16px; }
+.layers { flex-wrap: wrap; margin-top: 12px; }
+.layers .chip { font-size: .85rem; }
+.content h2 { margin-top: 0; }
+.content h3 { margin: 20px 0 8px; }
+.content p { line-height: 1.55; }
+.formula-list { display: grid; gap: 10px; }
+.formula-list details { border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; }
+.formula-list summary { cursor: pointer; font-weight: 600; }
+.formula { overflow-x: auto; padding: 5px 0; }
+.katex-display { margin: .65em 0; overflow-x: auto; overflow-y: hidden; }
+.task-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.task-nav .chip { min-width: 40px; }
+.answer-grid { display: grid; gap: 7px; }
+.answer-item { display: grid; grid-template-columns: minmax(86px, 1fr) minmax(90px, 1.5fr) auto; gap: 8px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.answer-item input { min-width: 0; width: 100%; box-sizing: border-box; padding: 8px; font: inherit; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: inherit; }
+.answer-item .result { min-width: 22px; text-align:center; }
+.answer-item.correct .result { color: var(--good); }
+.answer-item.wrong .result { color: #b91c1c; }
+.answer-item .result:empty { visibility: hidden; }
+.answer-item.given { opacity: .8; }
+.hint-box { padding: 10px; border-left: 3px solid #7188b5; margin: 12px 0; }
+.answer-tools { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+.progress { height: 7px; width: 100%; accent-color: #2563eb; }
+.steps li { line-height: 1.6; margin-bottom: 12px; }
+.steps li.active { border-left: 3px solid #2563eb; padding-left: 10px; }
+#diagram text { font-family: system-ui, sans-serif; font-size: 15px; fill: currentColor; }
+#diagram .side-label { font-style: italic; font-size: 14px; }
+#diagram .highlight { stroke-width: 4; }
+@media (max-width: 800px) { .triangle-layout { grid-template-columns: 1fr; } .scene { position: static; } }
+@media (max-width: 420px) { .triangle-trainer { padding: 0 8px 18px; } .answer-item { gap: 5px; } .content { padding: 12px; } }
+.content p, .hint-box, .steps li { min-width: 0; overflow-x: auto; }
+.content .formula-list details { min-width: 0; }
+.triangle-trainer .formula { font-size: 1.08rem; text-align: left; line-height: 1.6; margin: 3px 0; }
+.steps li.active { color: var(--ink); }
+.steps li .formula { padding-left: 4px; }
+.bisector-theory-diagram { display: block; width: min(100%, 340px); height: auto; margin: 4px auto 10px; color: var(--ink); font-family: var(--font-math); font-size: 15px; }
+.answer-block { margin: 20px 0; padding: 14px; border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
+.answer-block h3 { margin: 0 0 10px; }
+.answer-block .answer-tools { margin-bottom: 0; }
+.answer-tools .symbol { min-width: 40px; font-size: 1.15rem; padding: 7px 12px; }
+.group-solution { margin-top: 12px; }
+@media (max-width: 420px) { .answer-block { padding: 10px; } .answer-block .answer-tools { gap: 6px; } }
