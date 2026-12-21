@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Решение треугольника — Математическая лаборатория</title>
+  <link rel="stylesheet" href="../../shared/style.css">
+  <link rel="stylesheet" href="../../shared/katex/katex.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="lab-header">
+    <a class="back" href="../../section.html?id=labs">← Все тренажёры</a>
+    <h1>Решение треугольника</h1>
+    <p>От трёх известных элементов к остальным величинам треугольника.</p>
+  </header>
+  <main class="triangle-trainer">
+    <nav class="chips tabs" aria-label="Раздел тренажёра">
+      <button class="chip" data-tab="theory">Теория</button>
+      <button class="chip" data-tab="example">Разбор</button>
+      <button class="chip" data-tab="practice">Практика</button>
+    </nav>
+    <div class="btn-row toolbar"><button class="btn" id="reset">Сбросить</button><button class="btn" id="copy">Скопировать ссылку</button></div>
+    <div class="triangle-layout">
+      <section class="card scene">
+        <h2>Чертёж</h2>
+        <svg id="diagram" class="plot static" viewBox="0 0 480 350" role="img" aria-label="Треугольник ABC и выбранные элементы"></svg>
+        <div class="chips layers" aria-label="Элементы чертежа">
+          <button class="chip" data-layer="angle">Углы</button><button class="chip" data-layer="height">Высоты</button><button class="chip" data-layer="median">Медианы</button><button class="chip" data-layer="bisector">Биссектрисы</button><button class="chip" data-layer="in">Вписанная</button><button class="chip" data-layer="out">Описанная</button>
+        </div>
+        <p class="hint">Нажимайте на элементы, чтобы показать или скрыть их. Чертёж не предназначен для измерений.</p>
+      </section>
+      <section class="card content" id="content"></section>
+    </div>
+  </main>
+  <script src="../../videos.js"></script>
+  <script src="../../shared/ui.js"></script>
+  <script src="../../shared/katex/katex.min.js"></script>
+  <script src="../../shared/katex/auto-render.min.js"></script>
+  <script src="../trig-expr/te.js"></script>
+  <script src="triangle.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
